@@ -6,13 +6,13 @@ import (
 )
 
 func TestGetMessageDefault(t *testing.T) {
-	os.Unsetenv("APP_MESSAGE")
-	expected := "Hello, World!"
-	actual := getMessage()
+    os.Unsetenv("APP_MESSAGE")
+    expected := "Hello, World! Release v2.0"
+    actual := getMessage()
 
-	if actual != expected {
-		t.Errorf("Expected %s, but got %s", expected, actual)
-	}
+    if actual != expected {
+        t.Errorf("Expected %s, but got %s", expected, actual)
+    }
 }
 
 func TestGetMessageCustom(t *testing.T) {

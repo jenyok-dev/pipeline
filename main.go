@@ -13,11 +13,11 @@ type Response struct {
 }
 
 func getMessage() string {
-	msg := os.Getenv("APP_MESSAGE")
-	if msg == "" {
-		return "Hello, World!"
-	}
-	return msg
+    msg := os.Getenv("APP_MESSAGE")
+    if msg == "" {
+        return "Hello, World! Release v2.0"
+    }
+    return msg
 }
 
 func rootHandler(w http.ResponseWriter, r *http.Request) {

@@ -1,4 +1,4 @@
-name: CI Pipeline
+name: CI/CD Pipeline
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.25.6'
+          go-version: '1.22'
 
       - name: Run Tests
         run: go test -v -race ./...
@@ -60,3 +60,13 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+  deploy:
+    name: Deploy to Kubernetes
+    needs: build-and-push
+    runs-on: self-hosted
+    steps:
+      - name: Rollout update in K8s
+        run: |
+          kubectl rollout restart deployment/go-app-deployment
+          kubectl rollout status deployment/go-app-deployment
