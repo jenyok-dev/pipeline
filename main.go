@@ -10,20 +10,22 @@ import (
 type Response struct {
 	Message string `json:"message"`
 	Status  string `json:"status"`
+	Version string `json:"version"`
 }
 
 func getMessage() string {
-    msg := os.Getenv("APP_MESSAGE")
-    if msg == "" {
-        return "Hello, World! Release v2.0"
-    }
-    return msg
+	msg := os.Getenv("APP_MESSAGE")
+	if msg == "" {
+		return "Hello, World!"
+	}
+	return msg
 }
 
 func rootHandler(w http.ResponseWriter, r *http.Request) {
 	resp := Response{
 		Message: getMessage(),
 		Status:  "running",
+		Version: "v2.0.0",
 	}
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(resp)
@@ -39,7 +41,7 @@ func main() {
 	http.HandleFunc("/healthz", healthHandler)
 
 	port := ":8080"
-	log.Printf("Server starting on port %s...\n", port)
+	log.Printf("Server v2.0.0 starting on port %s...\n", port)
 	if err := http.ListenAndServe(port, nil); err != nil {
 		log.Fatalf("Server failed to start: %v", err)
 	}
